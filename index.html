@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TransitGo | Public Transport Route Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="routes.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bus" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="16" rx="4"/>
+      <path d="M4 13h16M7 19v2m10-2v2M8 16h.2m7.8 0h.2M10 6h4"/>
+    </symbol>
+    <symbol id="map" viewBox="0 0 24 24">
+      <path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <div class="brand"><span><svg><use href="#bus"/></svg></span>Transit<b>Go</b></div>
+      <button id="network"><svg><use href="#map"/></svg>Network map</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Plan your trip</h1>
+    <form>
+      <label>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        <span>From<input id="from" list="names" placeholder="Departure stop" autocomplete="off" required></span>
+      </label>
+      <button id="swap" type="button" aria-label="Swap stops">
+        <svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>
+      </button>
+      <label>
+        <svg><use href="#pin"/></svg>
+        <span>To<input id="to" list="names" placeholder="Destination stop" autocomplete="off" required></span>
+      </label>
+      <datalist id="names"></datalist>
+      <button class="find">Find routes<svg><use href="#arrow"/></svg></button>
+    </form>
+    <div class="results">
+      <section>
+        <h2>Journey options <span id="count"></span></h2>
+        <div id="options" aria-live="polite"></div>
+      </section>
+      <section id="details">
+        <h2>Route details</h2>
+        <div class="panel">
+          <div class="diagram">
+            <svg id="route" viewBox="0 0 720 300" aria-label="Journey map"></svg>
+            <div class="zoom">
+              <button id="plus" aria-label="Zoom in">+</button>
+              <button id="minus" aria-label="Zoom out">−</button>
+            </div>
+            <output id="note" hidden></output>
+          </div>
+          <div id="steps"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog>
+    <h2>Network map<button id="close" aria-label="Close">×</button></h2>
+    <div class="scroll">
+      <svg id="all" viewBox="0 0 720 300" aria-label="All bus routes"></svg>
+    </div>
+    <output id="info" hidden></output>
+    <div id="lines"></div>
+  </dialog>
+</body>
+</html>
