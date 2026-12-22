@@ -1,13 +1,24 @@
-# Public Transport Route Planner
+# TransitGo
 
-Plan bus trips on a fictional network of 15 stops and five two-way routes.
+A public transport route planner built with HTML, CSS and JavaScript. It helps users compare journeys across a fictional bus network of 15 stops and five routes.
 
-- Search for stops and swap the departure and destination.
-- Compare up to three journeys by time, transfers and stop count.
-- Follow transfer instructions and explore the SVG map by zooming, dragging or selecting a stop.
+## Features
+- Search for departure and destination stops.
+- Compare up to three journeys with estimated travel times, transfers and stop counts.
+- View directions and transfer instructions.
+- Explore the interactive SVG network map with zoom and drag controls.
 
-Estimates use fixed travel times and add four minutes per transfer.
+## How it works
+The planner searches possible routes without revisiting stops, adds four minutes per transfer and ranks journeys by estimated travel time, then by number of legs.
 
 ## Run
+Open `index.html` in a modern browser. No installation or internet connection is required.
 
-Open `index.html` in a modern browser. No installation or internet connection is needed.
+## Files
+- `index.html` — page structure
+- `style.css` — layout and styling
+- `routes.js` — bus network data
+- `planner.js` — route search and ranking
+- `script.js` — browser interactions and map display
+
+The network is fictional and travel times are fixed. The app does not use live transport data.
